@@ -1,0 +1,667 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+    <!-- ==========================================
+         PAGE INFORMATION
+    =========================================== -->
+
+    <meta charset="UTF-8">
+
+    <meta
+        name="viewport"
+        content="width=device-width, initial-scale=1.0"
+    >
+
+    <title>SkillQuest | Play Challenge</title>
+
+
+    <!-- ==========================================
+         GOOGLE FONTS
+    =========================================== -->
+
+    <link
+        rel="preconnect"
+        href="https://fonts.googleapis.com"
+    >
+
+    <link
+        rel="preconnect"
+        href="https://fonts.gstatic.com"
+        crossorigin
+    >
+
+    <link
+        href="https://fonts.googleapis.com/css2?family=Orbitron:wght@600;700&family=Poppins:wght@300;400;500;600&display=swap"
+        rel="stylesheet"
+    >
+
+
+    <!-- ==========================================
+         CSS FILES
+    =========================================== -->
+
+    <link
+        rel="stylesheet"
+        href="css/style.css"
+    >
+
+    <link
+        rel="stylesheet"
+        href="css/animations.css"
+    >
+
+</head>
+
+
+<body>
+
+
+    <!-- ==========================================
+         HEADER
+    =========================================== -->
+
+    <header>
+
+        <nav class="navbar">
+
+            <div class="logo">
+                SkillQuest
+            </div>
+
+            <!-- Mobile hamburger button -->
+
+            <button
+                type="button"
+                class="hamburger"
+                id="hamburger"
+                aria-label="Open navigation menu"
+                aria-expanded="false"
+            >
+
+                <span></span>
+                <span></span>
+                <span></span>
+
+            </button>
+
+
+            <!-- Navigation links -->
+
+            <ul
+                class="nav-links"
+                id="navLinks"
+            >
+
+                <li>
+                    <a href="index.html">
+                        Home
+                    </a>
+                </li>
+
+                <li>
+                    <a href="about.html">
+                        About
+                    </a>
+                </li>
+
+                <li>
+                    <a
+                        href="quiz.html"
+                        class="active"
+                    >
+                        Play
+                    </a>
+                </li>
+
+                <li id="resultsNavItem" class="results-nav-hidden">
+    <a href="results.html">Results</a>
+</li>
+
+                <li>
+                    <a href="contact.html">
+                        Contact
+                    </a>
+                </li>
+                <li class="theme-toggle-item">
+
+        <button
+            type="button"
+            id="themeToggle"
+            class="theme-toggle"
+            aria-label="Switch between dark and light theme"
+            title="Switch theme"
+        >
+
+            <span class="theme-toggle-track">
+
+                <span class="theme-toggle-thumb"></span>
+
+            </span>
+
+        </button>
+
+    </li>
+
+
+            </ul>
+
+        </nav>
+
+    </header>
+
+
+
+    <!-- ==========================================
+         MAIN CONTENT
+    =========================================== -->
+
+    <main>
+
+
+        <!-- ======================================
+             GAME HEADER
+        ======================================= -->
+
+        <section class="game-header">
+
+            <p class="section-label">
+                SKILLQUEST ASSESSMENT
+            </p>
+
+            <h1>
+                SkillQuest Challenge
+            </h1>
+
+            <p>
+                Complete all eight missions before time runs out.
+            </p>
+
+        </section>
+
+
+
+        <!-- ======================================
+             GAME STATISTICS
+        ======================================= -->
+
+        <section class="game-stats">
+
+
+            <!-- Timer -->
+
+            <div class="stat-card">
+
+                <h3>
+                    TIME LEFT
+                </h3>
+
+                <span id="timer">
+                    05:00
+                </span>
+
+            </div>
+
+
+            <!-- XP -->
+
+            <div class="stat-card">
+
+                <h3>
+                    XP
+                </h3>
+
+                <span id="xp">
+                    0
+                </span>
+
+            </div>
+
+
+            <!-- Streak -->
+
+            <div class="stat-card">
+
+                <h3>
+                    STREAK
+                </h3>
+
+                <span id="streak">
+                    0
+                </span>
+
+            </div>
+
+        </section>
+
+
+
+        <!-- ======================================
+             PROGRESS
+        ======================================= -->
+
+        <section class="progress-section">
+
+            <div class="progress-heading">
+
+                <h3>
+                    Mission Progress
+                </h3>
+
+                <p>
+
+                    <span id="questionNumber">
+                        Mission 1
+                    </span>
+
+                    of 8
+
+                </p>
+
+            </div>
+
+
+            <div class="progress-bar">
+
+                <div id="progressFill"></div>
+
+            </div>
+
+        </section>
+
+
+
+        <!-- ======================================
+             QUIZ
+        ======================================= -->
+
+        <section class="quiz-container">
+
+            <div class="quiz-card">
+
+
+                <!-- ==================================
+                     DYNAMIC QUESTION
+                =================================== -->
+
+                <h2 id="questionTitle">
+                    Mission Loading...
+                </h2>
+
+
+                <p id="questionText">
+                    Preparing your challenge...
+                </p>
+
+
+
+                <!-- ==================================
+                     MISSION 7
+                     IMAGE HOTSPOT
+                =================================== -->
+
+                <div
+                    id="hotspotContainer"
+                    class="hidden"
+                >
+
+                    <div class="hotspot-instructions">
+
+                        <h3>
+                            SELECT A COLLABORATION AREA
+                        </h3>
+
+                        <p>
+                            Click the highlighted area where the
+                            team should meet to discuss the problem
+                            and work together.
+                        </p>
+
+                    </div>
+
+
+                    <div class="hotspot-image">
+
+                        <img
+                            src="images/campus-map.jpg"
+                            id="campusImage"
+                            alt="Interactive campus collaboration scene"
+                        >
+
+
+                        <!-- Interactive hotspot -->
+
+                        <button
+                            type="button"
+                            id="computerLabHotspot"
+                            class="hotspot-marker"
+                            aria-label="Select collaboration area"
+                        >
+                        </button>
+
+                    </div>
+
+
+                    <!-- Hotspot feedback -->
+
+                    <p
+                        id="hotspotFeedback"
+                        class="media-feedback"
+                        aria-live="polite"
+                    >
+                    </p>
+
+                </div>
+
+
+
+                <!-- ==================================
+                     MISSION 8
+                     VIDEO SCENARIO
+                =================================== -->
+
+                <div
+                    id="videoMissionContainer"
+                    class="hidden"
+                >
+
+                    <div class="video-instructions">
+
+                        <h3>
+                            WATCH THE SCENARIO
+                        </h3>
+
+                        <p>
+                            Watch carefully. The video will
+                            automatically pause when you need
+                            to make a decision.
+                        </p>
+
+                    </div>
+
+
+                    <!-- Responsive HTML5 video -->
+
+                    <video
+                        id="missionVideo"
+                        class="mission-video"
+                        controls
+                        preload="metadata"
+                    >
+
+                        <source
+                            src="videos/mission8.mp4"
+                            type="video/mp4"
+                        >
+
+                        Your browser does not support HTML5 video.
+
+                    </video>
+
+
+
+                    <!-- ==================================
+                         VIDEO DECISION PANEL
+                    =================================== -->
+
+                    <div
+                        id="videoDecision"
+                        class="video-decision hidden"
+                    >
+
+                        <h3>
+                            DECISION POINT
+                        </h3>
+
+                        <p>
+                            Your project team begins arguing about
+                            which idea to use. What would you do?
+                        </p>
+
+
+                        <div class="video-answer-grid">
+
+
+                            <!-- Best response -->
+
+                            <button
+                                type="button"
+                                class="video-answer"
+                                data-points="10"
+                            >
+
+                                Listen to everyone's ideas and guide
+                                the group toward a compromise.
+
+                            </button>
+
+
+                            <!-- Medium response -->
+
+                            <button
+                                type="button"
+                                class="video-answer"
+                                data-points="6"
+                            >
+
+                                Ask everyone to vote immediately.
+
+                            </button>
+
+
+                            <!-- Weak response -->
+
+                            <button
+                                type="button"
+                                class="video-answer"
+                                data-points="3"
+                            >
+
+                                Let someone else handle the disagreement.
+
+                            </button>
+
+
+                            <!-- Lowest response -->
+
+                            <button
+                                type="button"
+                                class="video-answer"
+                                data-points="1"
+                            >
+
+                                Ignore the disagreement completely.
+
+                            </button>
+
+                        </div>
+
+                    </div>
+
+
+                    <!-- Video feedback -->
+
+                    <p
+                        id="videoFeedback"
+                        class="media-feedback"
+                        aria-live="polite"
+                    >
+                    </p>
+
+                </div>
+
+
+
+                <!-- ==================================
+                     NORMAL ANSWERS
+                     MISSIONS 1 TO 6
+
+                     IMPORTANT:
+                     This stays empty.
+
+                     quiz.js dynamically creates
+                     the answer buttons.
+                =================================== -->
+
+                <div class="answers"></div>
+
+
+
+                <!-- ==================================
+                     QUIZ NAVIGATION
+                =================================== -->
+
+                <div class="quiz-buttons">
+
+                    <button
+                        type="button"
+                        id="previousBtn"
+                    >
+                        Previous
+                    </button>
+
+
+                    <button
+                        type="button"
+                        id="nextBtn"
+                    >
+                        Next Mission
+                    </button>
+
+                </div>
+
+            </div>
+
+        </section>
+
+
+    </main>
+
+
+
+    <!-- ==========================================
+         FOOTER
+    =========================================== -->
+
+    <footer>
+
+        <div class="footer-container">
+
+
+            <div class="footer-column">
+
+                <h2>
+                    SkillQuest
+                </h2>
+
+                <p>
+                    Every Challenge Reveals Your Strength.
+                </p>
+
+            </div>
+
+
+            <div class="footer-column">
+
+                <h3>
+                    Quick Links
+                </h3>
+
+                <ul>
+
+                    <li>
+                        <a href="index.html">
+                            Home
+                        </a>
+                    </li>
+
+                    <li>
+                        <a href="about.html">
+                            About
+                        </a>
+                    </li>
+
+                    <li>
+                        <a href="quiz.html">
+                            Play
+                        </a>
+                    </li>
+
+                    <li>
+                        <a href="results.html">
+                            Results
+                        </a>
+                    </li>
+
+                    <li>
+                        <a href="contact.html">
+                            Contact
+                        </a>
+                    </li>
+
+                </ul>
+
+            </div>
+
+
+            <div class="footer-column">
+
+                <h3>
+                    Developer
+                </h3>
+
+                <p>
+                    Your Name
+                </p>
+
+                <p>
+                    Bachelor of Software Engineering
+                </p>
+
+            </div>
+
+        </div>
+
+
+        <hr>
+
+
+        <div class="copyright">
+
+            <p>
+                © 2026 SkillQuest. All Rights Reserved.
+            </p>
+
+        </div>
+
+    </footer>
+
+
+
+    <!-- ==========================================
+         JAVASCRIPT FILES
+
+         Script order matters.
+
+         scoring.js loads before quiz.js because
+         quiz.js uses updateScore().
+
+         media.js loads last because it uses functions
+         and variables from the other game files.
+    =========================================== -->
+
+    <script src="js/app.js"></script>
+
+    <script src="js/scoring.js"></script>
+
+    <script src="js/quiz.js"></script>
+
+    <script src="js/timer.js"></script>
+
+    <script src="js/media.js"></script>
+
+
+</body>
+
+</html>

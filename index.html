@@ -1,0 +1,958 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+    <!-- ==========================================
+         BASIC PAGE INFORMATION
+    =========================================== -->
+
+    <meta charset="UTF-8">
+
+    <meta
+        name="viewport"
+        content="width=device-width, initial-scale=1.0"
+    >
+
+    <meta
+        name="description"
+        content="SkillQuest is an interactive soft skills assessment game for incoming university students."
+    >
+
+    <title>
+        SkillQuest | Every Challenge Reveals Your Strength
+    </title>
+
+
+    <!-- ==========================================
+         GOOGLE FONTS
+    =========================================== -->
+
+    <link
+        rel="preconnect"
+        href="https://fonts.googleapis.com"
+    >
+
+    <link
+        rel="preconnect"
+        href="https://fonts.gstatic.com"
+        crossorigin
+    >
+
+    <link
+        href="https://fonts.googleapis.com/css2?family=Orbitron:wght@600;700&family=Poppins:wght@300;400;500;600;700&display=swap"
+        rel="stylesheet"
+    >
+
+
+    <!-- ==========================================
+         CSS FILES
+    =========================================== -->
+
+    <link
+        rel="stylesheet"
+        href="css/style.css"
+    >
+
+    <link
+        rel="stylesheet"
+        href="css/animations.css"
+    >
+
+</head>
+
+
+<body>
+
+
+    <!-- ==========================================
+         HEADER / NAVIGATION
+    =========================================== -->
+
+    <header>
+
+        <nav class="navbar">
+
+            <!-- Website logo -->
+
+            <div class="logo">
+                SkillQuest
+            </div>
+
+            <!--
+                Hamburger button used on mobile devices.
+                JavaScript in app.js controls the menu.
+            -->
+
+            <button
+                class="hamburger"
+                id="hamburger"
+                type="button"
+                aria-label="Open navigation menu"
+                aria-expanded="false"
+                aria-controls="navLinks"
+            >
+
+                <span></span>
+                <span></span>
+                <span></span>
+
+            </button>
+
+
+            <!-- Main navigation links -->
+
+            <ul
+                class="nav-links"
+                id="navLinks"
+            >
+
+                <li>
+                    <a
+                        href="index.html"
+                        class="active"
+                    >
+                        Home
+                    </a>
+                </li>
+
+                <li>
+                    <a href="about.html">
+                        About
+                    </a>
+                </li>
+
+                <li>
+                    <a href="quiz.html">
+                        Play
+                    </a>
+                </li>
+
+                <li id="resultsNavItem" class="results-nav-hidden">
+    <a href="results.html">Results</a>
+</li>
+
+                <li>
+                    <a href="contact.html">
+                        Contact
+                    </a>
+                </li>
+                <li class="theme-toggle-item">
+
+        <button
+            type="button"
+            id="themeToggle"
+            class="theme-toggle"
+            aria-label="Switch between dark and light theme"
+            title="Switch theme"
+        >
+
+            <span class="theme-toggle-track">
+
+                <span class="theme-toggle-thumb"></span>
+
+            </span>
+
+        </button>
+
+    </li>
+
+
+            </ul>
+
+        </nav>
+
+    </header>
+
+
+
+    <!-- ==========================================
+         MAIN CONTENT
+    =========================================== -->
+
+    <main>
+
+
+        <!-- ======================================
+             HERO SECTION
+        ======================================= -->
+
+        <section class="hero">
+
+            <div class="hero-content">
+
+                <p class="hero-label">
+                    SOFT SKILLS ADVENTURE
+                </p>
+
+                <h1>
+                    SkillQuest
+                </h1>
+
+                <h2>
+                    Every Challenge Reveals Your Strength
+                </h2>
+
+                <p>
+
+                    Welcome, Future Student!
+
+                    Complete exciting missions designed to
+                    discover your strongest soft skill.
+
+                    Beat the timer, build your streak,
+                    earn bonus XP, and unlock your unique
+                    SkillQuest profile.
+
+                </p>
+
+
+                <!--
+                    Scrolls the player to the registration
+                    form before starting the quiz.
+                -->
+
+                <a
+                    href="#register"
+                    class="hero-button"
+                >
+                    ▶ START ADVENTURE
+                </a>
+
+            </div>
+
+        </section>
+
+
+
+        <!-- ======================================
+             WHY SKILLQUEST
+        ======================================= -->
+
+        <section class="why">
+
+            <h2>
+                Why SkillQuest?
+            </h2>
+
+            <p class="section-intro">
+
+                Discover how you approach real university
+                situations while exploring four essential
+                soft skills.
+
+            </p>
+
+
+            <div class="cards">
+
+
+                <!-- Communication -->
+
+                <div class="card">
+
+                    <div class="card-icon">
+                        💬
+                    </div>
+
+                    <h3>
+                        Communication
+                    </h3>
+
+                    <p>
+
+                        Discover how confidently you express
+                        ideas, listen to others, and communicate
+                        within a team.
+
+                    </p>
+
+                </div>
+
+
+                <!-- Critical Thinking -->
+
+                <div class="card">
+
+                    <div class="card-icon">
+                        🧠
+                    </div>
+
+                    <h3>
+                        Critical Thinking
+                    </h3>
+
+                    <p>
+
+                        Explore how you solve unexpected
+                        challenges using logic, creativity,
+                        and smart decision-making.
+
+                    </p>
+
+                </div>
+
+
+                <!-- Leadership -->
+
+                <div class="card">
+
+                    <div class="card-icon">
+                        👑
+                    </div>
+
+                    <h3>
+                        Leadership
+                    </h3>
+
+                    <p>
+
+                        Discover how you inspire, support,
+                        organize, and guide a team toward
+                        a shared goal.
+
+                    </p>
+
+                </div>
+
+
+                <!-- Time Management -->
+
+                <div class="card">
+
+                    <div class="card-icon">
+                        ⏰
+                    </div>
+
+                    <h3>
+                        Time Management
+                    </h3>
+
+                    <p>
+
+                        Discover how effectively you prioritize
+                        tasks, manage deadlines, and organize
+                        your workload.
+
+                    </p>
+
+                </div>
+
+            </div>
+
+        </section>
+
+
+
+        <!-- ======================================
+             YOUR MISSION
+        ======================================= -->
+
+        <section class="mission">
+
+            <div class="mission-content">
+
+                <p class="section-label">
+                    YOUR QUEST
+                </p>
+
+                <h2>
+                    Your Mission
+                </h2>
+
+                <p>
+
+                    University is about more than earning good
+                    grades. Successful students develop strong
+                    communication, leadership, critical-thinking,
+                    and time-management skills.
+
+                </p>
+
+                <p>
+
+                    SkillQuest transforms a traditional
+                    assessment into an interactive adventure
+                    where every decision contributes to your
+                    personal soft-skills profile.
+
+                </p>
+
+            </div>
+
+        </section>
+
+
+
+        <!-- ======================================
+             GAME FEATURES
+        ======================================= -->
+
+        <section class="features">
+
+            <h2>
+                Game Features
+            </h2>
+
+            <p class="section-intro">
+
+                Your assessment isn't a boring questionnaire.
+                It's an eight-mission challenge.
+
+            </p>
+
+
+            <div class="cards">
+
+
+                <!-- Missions -->
+
+                <div class="card">
+
+                    <div class="card-icon">
+                        🎮
+                    </div>
+
+                    <h3>
+                        8 Interactive Missions
+                    </h3>
+
+                    <p>
+
+                        Complete challenges inspired by
+                        situations students may experience
+                        during university life.
+
+                    </p>
+
+                </div>
+
+
+                <!-- Timer -->
+
+                <div class="card">
+
+                    <div class="card-icon">
+                        ⏱️
+                    </div>
+
+                    <h3>
+                        Beat the Clock
+                    </h3>
+
+                    <p>
+
+                        Complete the adventure before the timer
+                        expires and earn rewards for fast,
+                        confident decisions.
+
+                    </p>
+
+                </div>
+
+
+                <!-- XP -->
+
+                <div class="card">
+
+                    <div class="card-icon">
+                        ⭐
+                    </div>
+
+                    <h3>
+                        XP & Streaks
+                    </h3>
+
+                    <p>
+
+                        Build your streak across missions and
+                        collect XP based on the decisions
+                        you make.
+
+                    </p>
+
+                </div>
+
+
+                <!-- Results -->
+
+                <div class="card">
+
+                    <div class="card-icon">
+                        📊
+                    </div>
+
+                    <h3>
+                        Dynamic Skill Report
+                    </h3>
+
+                    <p>
+
+                        Unlock a personalized results page with
+                        a dynamic HTML5 Canvas visualization
+                        of your soft-skills profile.
+
+                    </p>
+
+                </div>
+
+            </div>
+
+        </section>
+
+
+
+        <!-- ======================================
+             HOW IT WORKS
+        ======================================= -->
+
+        <section class="how-it-works">
+
+            <h2>
+                How It Works
+            </h2>
+
+
+            <div class="cards">
+
+
+                <!-- Step 1 -->
+
+                <div class="card">
+
+                    <span class="step-number">
+                        01
+                    </span>
+
+                    <h3>
+                        Create Your Profile
+                    </h3>
+
+                    <p>
+
+                        Enter your student information using
+                        our real-time validated registration
+                        form.
+
+                    </p>
+
+                </div>
+
+
+                <!-- Step 2 -->
+
+                <div class="card">
+
+                    <span class="step-number">
+                        02
+                    </span>
+
+                    <h3>
+                        Complete the Missions
+                    </h3>
+
+                    <p>
+
+                        Make decisions, interact with media,
+                        beat the timer, and build your streak.
+
+                    </p>
+
+                </div>
+
+
+                <!-- Step 3 -->
+
+                <div class="card">
+
+                    <span class="step-number">
+                        03
+                    </span>
+
+                    <h3>
+                        Unlock Your Profile
+                    </h3>
+
+                    <p>
+
+                        See your strongest soft skill and
+                        receive recommendations for your
+                        learning journey.
+
+                    </p>
+
+                </div>
+
+            </div>
+
+        </section>
+
+
+
+        <!-- ======================================
+             PLAYER REGISTRATION
+        ======================================= -->
+
+        <section
+            id="register"
+            class="register"
+        >
+
+            <div class="register-heading">
+
+                <p class="section-label">
+                    PLAYER REGISTRATION
+                </p>
+
+                <h2>
+                    Create Your Player Profile
+                </h2>
+
+                <p>
+
+                    Enter your details before beginning
+                    the SkillQuest challenge.
+
+                </p>
+
+            </div>
+
+
+            <!--
+                The novalidate attribute disables browser
+                popup validation because SkillQuest uses
+                custom JavaScript inline validation.
+            -->
+
+            <form
+                id="registrationForm"
+                novalidate
+            >
+
+
+                <!-- Full Name -->
+
+                <div class="form-group">
+
+                    <label for="fullName">
+                        👤 Full Name
+                    </label>
+
+                    <input
+                        type="text"
+                        id="fullName"
+                        name="fullName"
+                        placeholder="e.g. Alex Morgan"
+                        autocomplete="name"
+                    >
+
+                    <small
+                        class="error-message"
+                        id="fullNameError"
+                    ></small>
+
+                </div>
+
+
+                <!-- Student ID -->
+
+                <div class="form-group">
+
+                    <label for="studentID">
+                        🎓 Student ID
+                    </label>
+
+                    <input
+                        type="text"
+                        id="studentID"
+                        name="studentID"
+                        placeholder="Enter your student ID"
+                        autocomplete="off"
+                    >
+
+                    <small
+                        class="error-message"
+                        id="studentIDError"
+                    ></small>
+
+                </div>
+
+
+                <!-- Institutional Email -->
+
+                <div class="form-group">
+
+                    <label for="email">
+                        📧 BSE Email
+                    </label>
+
+                    <input
+                        type="email"
+                        id="email"
+                        name="email"
+                        placeholder="student.id@bse.ac.mu"
+                        autocomplete="email"
+                    >
+
+                    <small
+                        class="error-message"
+                        id="emailError"
+                    ></small>
+
+                </div>
+
+
+                <!-- Phone -->
+
+                <div class="form-group">
+
+                    <label for="phone">
+                        📱 Phone Number
+                    </label>
+
+                    <input
+                        type="tel"
+                        id="phone"
+                        name="phone"
+                        placeholder="e.g. 51234567"
+                        autocomplete="tel"
+                    >
+
+                    <small
+                        class="error-message"
+                        id="phoneError"
+                    ></small>
+
+                </div>
+
+
+                <!-- Submit -->
+
+                <button
+                    type="submit"
+                    class="start-button"
+                >
+                    BEGIN ADVENTURE
+                </button>
+
+
+                <!-- Form success message -->
+
+                <p
+                    id="formSuccess"
+                    class="form-success"
+                    aria-live="polite"
+                ></p>
+
+            </form>
+
+        </section>
+
+        <!-- ==========================================
+     DEVELOPER PROFILE
+=========================================== -->
+
+<section class="developer-profile">
+
+    <div class="developer-container">
+
+        <!-- Developer image -->
+        <div class="developer-image">
+
+            <img
+                src="./images/Profile Picture.jpeg"
+                alt="SkillQuest developer"
+            >
+
+        </div>
+
+
+        <!-- Developer information -->
+        <div class="developer-info">
+
+            <p class="section-label">
+                BEHIND SKILLQUEST
+            </p>
+
+            <h2>
+                Meet the Developer
+            </h2>
+
+            <h3>
+                Your Name
+            </h3>
+
+            <p class="developer-role">
+                Bachelor of Software Engineering Student
+            </p>
+
+            <p>
+                I designed and developed SkillQuest to transform
+                traditional soft-skills assessment into an
+                interactive experience for incoming university
+                students.
+            </p>
+
+            <p>
+                SkillQuest combines web development, game-inspired
+                interactions, real-time validation, multimedia,
+                dynamic scoring, and data visualization to help
+                students reflect on their strengths.
+            </p>
+
+
+            <div class="developer-links">
+
+                <a
+                    href="contact.html"
+                    class="developer-button"
+                >
+                    Contact Me
+                </a>
+
+                <!-- Replace # with your GitHub link later -->
+                <a
+                    href="#"
+                    class="developer-button secondary-button"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                >
+                    View GitHub
+                </a>
+
+            </div>
+
+        </div>
+
+    </div>
+
+</section>
+
+        
+    </main>
+
+
+
+    <!-- ==========================================
+         FOOTER
+    =========================================== -->
+
+    <footer>
+
+        <div class="footer-container">
+
+
+            <!-- Brand -->
+
+            <div class="footer-column">
+
+                <h2>
+                    SkillQuest
+                </h2>
+
+                <p>
+                    Every Challenge Reveals Your Strength.
+                </p>
+
+            </div>
+
+
+            <!-- Quick links -->
+
+            <div class="footer-column">
+
+                <h3>
+                    Quick Links
+                </h3>
+
+                <ul>
+
+                    <li>
+                        <a href="index.html">
+                            Home
+                        </a>
+                    </li>
+
+                    <li>
+                        <a href="about.html">
+                            About
+                        </a>
+                    </li>
+
+                    <li>
+                        <a href="quiz.html">
+                            Play
+                        </a>
+                    </li>
+
+                    <li>
+                        <a href="results.html">
+                            Results
+                        </a>
+                    </li>
+
+                    <li>
+                        <a href="contact.html">
+                            Contact
+                        </a>
+                    </li>
+
+                </ul>
+
+            </div>
+
+
+            <!-- Developer -->
+
+            <div class="footer-column">
+
+                <h3>
+                    Developer
+                </h3>
+
+                <p>
+                    Your Name
+                </p>
+
+                <p>
+                    Bachelor of Software Engineering
+                </p>
+
+                <p>
+                    GitHub: Coming Soon
+                </p>
+
+            </div>
+
+        </div>
+
+
+        <hr>
+
+
+        <div class="copyright">
+
+            <p>
+                © 2026 SkillQuest. All Rights Reserved.
+            </p>
+
+        </div>
+
+    </footer>
+
+
+
+    <!-- ==========================================
+         JAVASCRIPT
+    =========================================== -->
+
+    <!-- Controls navigation and general interactions -->
+    <script src="js/app.js"></script>
+
+    <!-- Controls real-time registration validation -->
+    <script src="js/validation.js"></script>
+
+
+</body>
+
+</html>

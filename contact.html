@@ -1,0 +1,491 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+    <!-- ==========================================
+         PAGE INFORMATION
+    =========================================== -->
+
+    <meta charset="UTF-8">
+
+    <meta
+        name="viewport"
+        content="width=device-width, initial-scale=1.0"
+    >
+
+    <title>SkillQuest | Contact</title>
+
+
+    <!-- ==========================================
+         GOOGLE FONTS
+    =========================================== -->
+
+    <link
+        rel="preconnect"
+        href="https://fonts.googleapis.com"
+    >
+
+    <link
+        rel="preconnect"
+        href="https://fonts.gstatic.com"
+        crossorigin
+    >
+
+    <link
+        href="https://fonts.googleapis.com/css2?family=Orbitron:wght@600;700&family=Poppins:wght@300;400;500;600&display=swap"
+        rel="stylesheet"
+    >
+
+
+    <!-- ==========================================
+         CSS
+    =========================================== -->
+
+    <link
+        rel="stylesheet"
+        href="css/style.css"
+    >
+
+    <link
+        rel="stylesheet"
+        href="css/animations.css"
+    >
+
+</head>
+
+
+<body>
+
+
+    <!-- ==========================================
+         HEADER
+    =========================================== -->
+
+    <header>
+
+        <nav class="navbar">
+
+            <div class="logo">
+                SkillQuest
+            </div>
+
+            <!-- Mobile hamburger menu -->
+
+            <button
+                type="button"
+                class="hamburger"
+                id="hamburger"
+                aria-label="Open navigation menu"
+                aria-expanded="false"
+                aria-controls="navLinks"
+            >
+
+                <span></span>
+                <span></span>
+                <span></span>
+
+            </button>
+
+
+            <ul
+                class="nav-links"
+                id="navLinks"
+            >
+
+                <li>
+                    <a href="index.html">
+                        Home
+                    </a>
+                </li>
+
+                <li>
+                    <a href="about.html">
+                        About
+                    </a>
+                </li>
+
+                <li>
+                    <a href="quiz.html">
+                        Play
+                    </a>
+                </li>
+
+                <li id="resultsNavItem" class="results-nav-hidden">
+    <a href="results.html">Results</a>
+</li>
+
+                <li>
+                    <a
+                        href="contact.html"
+                        class="active"
+                    >
+                        Contact
+                    </a>
+                </li>
+                <li class="theme-toggle-item">
+
+        <button
+            type="button"
+            id="themeToggle"
+            class="theme-toggle"
+            aria-label="Switch between dark and light theme"
+            title="Switch theme"
+        >
+
+            <span class="theme-toggle-track">
+
+                <span class="theme-toggle-thumb"></span>
+
+            </span>
+
+        </button>
+
+    </li>
+
+
+            </ul>
+
+        </nav>
+
+    </header>
+
+
+
+    <!-- ==========================================
+         MAIN CONTENT
+    =========================================== -->
+
+    <main>
+
+
+        <!-- ======================================
+             CONTACT FORM
+        ======================================= -->
+
+        <section class="contact-page">
+
+            <div class="contact-heading">
+
+                <h1>
+                    Contact Us
+                </h1>
+
+                <p>
+                    Have a question or feedback about SkillQuest? Send us a message below.
+                </p>
+
+            </div>
+
+
+            <!--
+                novalidate disables browser popup validation
+                because custom JavaScript validation is used.
+            -->
+
+            <form
+                id="contactForm"
+                novalidate
+            >
+
+
+                <!-- ==================================
+                     FULL NAME
+                =================================== -->
+
+                <div class="form-group">
+
+                    <label for="contactName">
+                        Full Name
+                    </label>
+
+                    <input
+                        type="text"
+                        id="contactName"
+                        name="contactName"
+                        placeholder="Enter your full name"
+                        autocomplete="name"
+                    >
+
+                    <small
+                        class="error-message"
+                        id="contactNameError"
+                    ></small>
+
+                </div>
+
+
+
+                <!-- ==================================
+                     EMAIL
+                =================================== -->
+
+                <div class="form-group">
+
+                    <label for="contactEmail">
+                        Email Address
+                    </label>
+
+                    <input
+                        type="email"
+                        id="contactEmail"
+                        name="contactEmail"
+                        placeholder="yourname@gmail.com"
+                        autocomplete="email"
+                    >
+
+                    <small
+                        class="error-message"
+                        id="contactEmailError"
+                    ></small>
+
+                </div>
+
+
+
+                <!-- ==================================
+                     PHONE NUMBER
+                =================================== -->
+
+                <div class="form-group">
+
+                    <label for="contactPhone">
+                        Phone Number
+                    </label>
+
+                    <input
+                        type="tel"
+                        id="contactPhone"
+                        name="contactPhone"
+                        placeholder="51234567"
+                        autocomplete="tel"
+                    >
+
+                    <small
+                        class="error-message"
+                        id="contactPhoneError"
+                    ></small>
+
+                </div>
+
+
+
+                <!-- ==================================
+                     MESSAGE
+                =================================== -->
+
+                <div class="form-group">
+
+                    <label for="message">
+                        Message
+                    </label>
+
+                    <textarea
+                        id="message"
+                        name="message"
+                        rows="6"
+                        placeholder="Write your message here..."
+                    ></textarea>
+
+                    <small
+                        class="error-message"
+                        id="messageError"
+                    ></small>
+
+                </div>
+
+
+
+                <!-- ==================================
+                     SUBMIT
+                =================================== -->
+
+                <button
+                    type="submit"
+                    id="feedbackSubmit"
+                    disabled
+                >
+                    SEND MESSAGE
+                </button>
+
+
+                <p
+                    id="contactSuccess"
+                    class="form-success"
+                    aria-live="polite"
+                ></p>
+
+            </form>
+
+
+
+            <!-- ======================================
+                 RATING
+            ======================================= -->
+
+            <div class="contact-rating">
+
+                <p>
+                    Rate your SkillQuest experience:
+                </p>
+
+                <div
+                    class="rating"
+                    id="rating"
+                >
+
+                    <button
+                        type="button"
+                        class="star"
+                        data-rating="1"
+                        aria-label="1 star"
+                    >
+                        ★
+                    </button>
+
+                    <button
+                        type="button"
+                        class="star"
+                        data-rating="2"
+                        aria-label="2 stars"
+                    >
+                        ★
+                    </button>
+
+                    <button
+                        type="button"
+                        class="star"
+                        data-rating="3"
+                        aria-label="3 stars"
+                    >
+                        ★
+                    </button>
+
+                    <button
+                        type="button"
+                        class="star"
+                        data-rating="4"
+                        aria-label="4 stars"
+                    >
+                        ★
+                    </button>
+
+                    <button
+                        type="button"
+                        class="star"
+                        data-rating="5"
+                        aria-label="5 stars"
+                    >
+                        ★
+                    </button>
+
+                </div>
+
+                <p
+                    id="ratingFeedback"
+                    class="rating-feedback"
+                >
+                </p>
+
+            </div>
+
+        </section>
+
+
+    </main>
+
+
+
+    <!-- ==========================================
+         FOOTER
+    =========================================== -->
+
+    <footer>
+
+        <div class="footer-container">
+
+            <div class="footer-column">
+
+                <h2>
+                    SkillQuest
+                </h2>
+
+                <p>
+                    Every Challenge Reveals Your Strength.
+                </p>
+
+            </div>
+
+
+            <div class="footer-column">
+
+                <h3>
+                    Quick Links
+                </h3>
+
+                <ul>
+
+                    <li>
+                        <a href="index.html">
+                            Home
+                        </a>
+                    </li>
+
+                    <li>
+                        <a href="about.html">
+                            About
+                        </a>
+                    </li>
+
+                    <li>
+                        <a href="quiz.html">
+                            Play
+                        </a>
+                    </li>
+
+                    <li>
+                        <a href="results.html">
+                            Results
+                        </a>
+                    </li>
+
+                    <li>
+                        <a href="contact.html">
+                            Contact
+                        </a>
+                    </li>
+
+                </ul>
+
+            </div>
+
+        </div>
+
+
+        <hr>
+
+
+        <div class="copyright">
+
+            <p>
+                © 2026 SkillQuest. All Rights Reserved.
+            </p>
+
+        </div>
+
+    </footer>
+
+
+
+    <!-- ==========================================
+         JAVASCRIPT
+    =========================================== -->
+
+    <script src="js/app.js"></script>
+
+    <script src="js/contact.js"></script>
+
+
+</body>
+
+</html>

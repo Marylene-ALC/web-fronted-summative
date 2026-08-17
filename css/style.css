@@ -1,0 +1,2996 @@
+/* ==========================================================
+   SKILLQUEST
+   MAIN STYLESHEET
+
+   Author: Your Name
+
+   Description:
+   Main responsive stylesheet for SkillQuest.
+
+   Includes:
+   - Dark and light themes
+   - Navigation and mobile hamburger menu
+   - Theme toggle
+   - Homepage sections
+   - Cards
+   - Forms and real-time validation
+   - Developer profile
+   - Quiz interface
+   - Image hotspot
+   - Video mission
+   - Countdown timer states
+   - Results Canvas
+   - Contact page
+   - Footer
+   - Responsive tablet/mobile layouts
+========================================================== */
+
+
+/* ==========================================================
+   1. GLOBAL RESET
+========================================================== */
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+
+html {
+    scroll-behavior: smooth;
+}
+
+
+body {
+    min-height: 100vh;
+
+    background: var(--background);
+
+    color: var(--text-main);
+
+    font-family: 'Poppins', sans-serif;
+
+    line-height: 1.7;
+
+    overflow-x: hidden;
+
+    transition:
+        background 0.35s ease,
+        color 0.35s ease;
+}
+
+
+main {
+    width: 100%;
+}
+
+
+a {
+    color: inherit;
+    text-decoration: none;
+}
+
+
+img {
+    display: block;
+
+    max-width: 100%;
+}
+
+
+button,
+input,
+textarea {
+    font: inherit;
+}
+
+
+textarea {
+    resize: vertical;
+}
+
+
+/* ==========================================================
+   2. DEFAULT DARK THEME
+========================================================== */
+
+:root {
+
+    --background: #0F172A;
+
+    --background-dark: #09111F;
+
+    --surface: #111827;
+
+    --surface-light: #1E293B;
+
+    --card: rgba(255, 255, 255, 0.07);
+
+    --card-hover: rgba(255, 255, 255, 0.10);
+
+    --primary: #6C63FF;
+
+    --secondary: #00C2FF;
+
+    --success: #22C55E;
+
+    --danger: #EF4444;
+
+    --warning: #FACC15;
+
+    --white: #FFFFFF;
+
+    --text-main: #F8FAFC;
+
+    --text: #CBD5E1;
+
+    --muted: #94A3B8;
+
+    --border: rgba(255, 255, 255, 0.10);
+
+    --shadow: rgba(0, 0, 0, 0.30);
+
+}
+
+
+/* ==========================================================
+   3. LIGHT THEME
+========================================================== */
+
+/*
+   Light mode keeps the same SkillQuest purple/cyan identity,
+   but uses blue-tinted backgrounds instead of plain white.
+   Stronger borders help cards feel like game panels.
+*/
+
+body.light-theme {
+
+    --background: #EAF4FF;
+
+    --background-dark: #D8EAFB;
+
+    --surface: #F6FAFF;
+
+    --surface-light: #DDEEFF;
+
+    --card: #F0F7FF;
+
+    --card-hover: #E4F2FF;
+
+    --primary: #6C63FF;
+
+    --secondary: #0284C7;
+
+    --success: #16A34A;
+
+    --danger: #DC2626;
+
+    --warning: #CA8A04;
+
+    --white: #FFFFFF;
+
+    --text-main: #132238;
+
+    --text: #3F5872;
+
+    --muted: #657C94;
+
+    --border: rgba(2, 132, 199, 0.32);
+
+    --shadow: rgba(2, 132, 199, 0.16);
+}
+
+/* ==========================================================
+   3A. LIGHT THEME PANEL ENHANCEMENTS
+========================================================== */
+
+/*
+   Important containers receive stronger cyan-blue outlines
+   and subtle blue shadows in light mode.
+*/
+body.light-theme .card,
+body.light-theme .quiz-card,
+body.light-theme .stat-card,
+body.light-theme #registrationForm,
+body.light-theme #contactForm,
+body.light-theme .developer-container,
+body.light-theme .contact-rating,
+body.light-theme .video-decision,
+body.light-theme .video-instructions,
+body.light-theme .hotspot-instructions,
+body.light-theme #radarCanvas {
+
+    border: 2px solid rgba(2, 132, 199, 0.28);
+
+    box-shadow:
+        0 14px 32px rgba(2, 132, 199, 0.12);
+}
+
+
+/*
+   Form controls stay bright enough for readability while
+   remaining visibly part of the blue light theme.
+*/
+body.light-theme .form-group input,
+body.light-theme .form-group textarea {
+
+    background: #F9FCFF;
+
+    border:
+        1.5px solid rgba(2, 132, 199, 0.30);
+}
+
+
+/*
+   Quiz answer cards become clearer game-style choices.
+*/
+body.light-theme .answer-btn,
+body.light-theme .video-answer {
+
+    background: #F5FAFF;
+
+    border:
+        1.5px solid rgba(2, 132, 199, 0.30);
+}
+
+
+body.light-theme .answer-btn:hover,
+body.light-theme .video-answer:hover:not(:disabled) {
+
+    background: #DDEEFF;
+
+    border-color: var(--secondary);
+
+    box-shadow:
+        0 10px 26px rgba(2, 132, 199, 0.16);
+}
+
+
+/*
+   The navigation and footer use blue-tinted surfaces so
+   light mode does not become a flat white page.
+*/
+body.light-theme header {
+
+    background: #E2F0FF;
+
+    border-bottom:
+        2px solid rgba(2, 132, 199, 0.24);
+}
+
+
+body.light-theme footer {
+
+    background: #D8EAFB;
+
+    border-top:
+        2px solid rgba(108, 99, 255, 0.30);
+}
+
+
+body.light-theme .progress-bar {
+
+    background: #CFE5F8;
+}
+
+
+body.light-theme .theme-toggle-track {
+
+    background: #CFE5F8;
+
+    border-color:
+        rgba(2, 132, 199, 0.35);
+}
+
+
+
+/* ==========================================================
+   4. GLOBAL UTILITY CLASSES
+========================================================== */
+
+.hidden {
+    display: none !important;
+}
+
+
+.section-intro {
+
+    max-width: 720px;
+
+    margin: -20px auto 40px;
+
+    color: var(--text);
+
+    text-align: center;
+}
+
+
+.section-label,
+.hero-label {
+
+    display: inline-block;
+
+    margin-bottom: 14px;
+
+    color: var(--secondary);
+
+    font-family: 'Orbitron', sans-serif;
+
+    font-size: 0.78rem;
+
+    font-weight: 700;
+
+    letter-spacing: 2px;
+
+    text-transform: uppercase;
+}
+
+
+/* ==========================================================
+   5. NAVIGATION
+========================================================== */
+
+header {
+
+    position: fixed;
+
+    top: 0;
+
+    left: 0;
+
+    width: 100%;
+
+    z-index: 1000;
+
+    background: var(--background);
+
+    border-bottom: 1px solid var(--border);
+
+    box-shadow:
+        0 4px 25px rgba(0, 0, 0, 0.08);
+
+    transition:
+        background 0.35s ease,
+        border-color 0.35s ease;
+}
+
+
+.navbar {
+
+    width: 90%;
+
+    max-width: 1200px;
+
+    min-height: 80px;
+
+    margin: 0 auto;
+
+    display: flex;
+
+    align-items: center;
+
+    justify-content: space-between;
+
+    gap: 30px;
+}
+
+
+.logo {
+
+    flex-shrink: 0;
+
+    color: var(--secondary);
+
+    font-family: 'Orbitron', sans-serif;
+
+    font-size: 1.8rem;
+
+    font-weight: 700;
+
+    letter-spacing: 2px;
+}
+
+
+.nav-links {
+
+    display: flex;
+
+    align-items: center;
+
+    gap: 30px;
+
+    list-style: none;
+}
+
+
+.nav-links li {
+    display: flex;
+
+    align-items: center;
+}
+
+
+.nav-links a {
+
+    position: relative;
+
+    color: var(--text);
+
+    font-weight: 500;
+
+    transition:
+        color 0.25s ease;
+}
+
+
+.nav-links a:hover,
+.nav-links a.active {
+
+    color: var(--secondary);
+}
+
+
+.nav-links a::after {
+
+    content: "";
+
+    position: absolute;
+
+    left: 0;
+
+    bottom: -7px;
+
+    width: 0;
+
+    height: 2px;
+
+    border-radius: 999px;
+
+    background: var(--secondary);
+
+    transition:
+        width 0.25s ease;
+}
+
+
+.nav-links a:hover::after,
+.nav-links a.active::after {
+
+    width: 100%;
+}
+
+
+/* ==========================================================
+   6. THEME TOGGLE
+========================================================== */
+
+/*
+   The toggle is placed inside nav-links after Contact.
+*/
+
+.theme-toggle-item {
+
+    display: flex;
+
+    align-items: center;
+
+    justify-content: center;
+
+    margin-left: 4px;
+}
+
+
+.theme-toggle {
+
+    display: flex;
+
+    align-items: center;
+
+    justify-content: center;
+
+    padding: 4px;
+
+    border: none;
+
+    background: transparent;
+
+    cursor: pointer;
+}
+
+
+.theme-toggle-track {
+
+    position: relative;
+
+    display: block;
+
+    width: 52px;
+
+    height: 28px;
+
+    border-radius: 999px;
+
+    background: var(--surface-light);
+
+    border: 1px solid var(--border);
+
+    transition:
+        background 0.3s ease,
+        border-color 0.3s ease;
+}
+
+
+.theme-toggle-thumb {
+
+    position: absolute;
+
+    top: 3px;
+
+    left: 3px;
+
+    width: 20px;
+
+    height: 20px;
+
+    border-radius: 50%;
+
+    background: var(--secondary);
+
+    box-shadow:
+        0 2px 7px rgba(0, 0, 0, 0.25);
+
+    transition:
+        transform 0.3s ease,
+        background 0.3s ease;
+}
+
+
+body.light-theme .theme-toggle-thumb {
+
+    transform:
+        translateX(24px);
+
+    background: var(--primary);
+}
+
+
+.theme-toggle:focus-visible {
+
+    outline:
+        3px solid rgba(0, 194, 255, 0.25);
+
+    outline-offset: 3px;
+}
+
+
+/* ==========================================================
+   7. HAMBURGER MENU
+========================================================== */
+
+.hamburger {
+
+    display: none;
+
+    width: 42px;
+
+    height: 42px;
+
+    padding: 7px;
+
+    border: none;
+
+    background: transparent;
+
+    cursor: pointer;
+
+    flex-direction: column;
+
+    align-items: center;
+
+    justify-content: center;
+
+    gap: 6px;
+}
+
+
+.hamburger span {
+
+    width: 27px;
+
+    height: 3px;
+
+    border-radius: 999px;
+
+    background: var(--text-main);
+
+    transition:
+        transform 0.3s ease,
+        opacity 0.3s ease,
+        background 0.3s ease;
+}
+
+
+.hamburger.active span:nth-child(1) {
+
+    transform:
+        translateY(9px) rotate(45deg);
+}
+
+
+.hamburger.active span:nth-child(2) {
+
+    opacity: 0;
+}
+
+
+.hamburger.active span:nth-child(3) {
+
+    transform:
+        translateY(-9px) rotate(-45deg);
+}
+
+
+/* ==========================================================
+   8. HERO
+========================================================== */
+
+.hero {
+
+    min-height: 100vh;
+
+    padding:
+        130px 8% 90px;
+
+    display: flex;
+
+    align-items: center;
+
+    justify-content: center;
+
+    text-align: center;
+}
+
+
+.hero-content {
+
+    width: 100%;
+
+    max-width: 850px;
+}
+
+
+.hero h1 {
+
+    margin-bottom: 20px;
+
+    color: var(--secondary);
+
+    font-family: 'Orbitron', sans-serif;
+
+    font-size:
+        clamp(3rem, 7vw, 4.6rem);
+
+    line-height: 1.1;
+}
+
+
+.hero h2 {
+
+    margin-bottom: 24px;
+
+    color: var(--text-main);
+
+    font-size:
+        clamp(1.25rem, 3vw, 1.8rem);
+}
+
+
+.hero p {
+
+    max-width: 760px;
+
+    margin:
+        0 auto 38px;
+
+    color: var(--text);
+
+    font-size: 1.05rem;
+}
+
+
+.hero-button {
+
+    display: inline-block;
+
+    padding:
+        16px 38px;
+
+    border-radius: 999px;
+
+    background:
+        linear-gradient(135deg,
+            var(--primary),
+            var(--secondary));
+
+    color: #FFFFFF;
+
+    font-weight: 600;
+
+    transition:
+        transform 0.3s ease,
+        box-shadow 0.3s ease;
+}
+
+
+.hero-button:hover {
+
+    transform:
+        translateY(-4px);
+
+    box-shadow:
+        0 14px 35px rgba(0, 194, 255, 0.22);
+}
+
+
+/* ==========================================================
+   9. SHARED PAGE SECTIONS
+========================================================== */
+
+.why,
+.features,
+.mission,
+.register,
+.how-it-works {
+
+    width: 90%;
+
+    max-width: 1200px;
+
+    margin:
+        90px auto;
+}
+
+
+.why h2,
+.features h2,
+.mission h2,
+.register h2,
+.how-it-works h2 {
+
+    margin-bottom: 40px;
+
+    text-align: center;
+
+    color: var(--text-main);
+
+    font-family: 'Orbitron', sans-serif;
+
+    font-size:
+        clamp(2rem, 4vw, 2.5rem);
+}
+
+
+.mission {
+
+    max-width: 900px;
+
+    text-align: center;
+}
+
+
+.mission p {
+
+    max-width: 760px;
+
+    margin:
+        0 auto 15px;
+
+    color: var(--text);
+}
+
+
+/* ==========================================================
+   10. CARDS
+========================================================== */
+
+.cards {
+
+    display: grid;
+
+    grid-template-columns:
+        repeat(auto-fit,
+            minmax(240px, 1fr));
+
+    gap: 25px;
+}
+
+
+.card {
+
+    min-width: 0;
+
+    padding: 32px;
+
+    border-radius: 20px;
+
+    background: var(--card);
+
+    border:
+        1px solid var(--border);
+
+    box-shadow:
+        0 14px 35px var(--shadow);
+
+    transition:
+        transform 0.3s ease,
+        border-color 0.3s ease,
+        box-shadow 0.3s ease,
+        background 0.3s ease;
+}
+
+
+.card:hover {
+
+    transform:
+        translateY(-8px);
+
+    border-color:
+        rgba(0, 194, 255, 0.30);
+
+    background:
+        var(--card-hover);
+
+    box-shadow:
+        0 18px 45px rgba(0, 194, 255, 0.10);
+}
+
+
+.card h3 {
+
+    margin-bottom: 12px;
+
+    color: var(--text-main);
+}
+
+
+.card p {
+
+    color: var(--text);
+}
+
+
+.card-icon {
+
+    margin-bottom: 18px;
+
+    font-size: 2rem;
+}
+
+
+/* ==========================================================
+   11. HOW IT WORKS
+========================================================== */
+
+.step-number {
+
+    width: 54px;
+
+    height: 54px;
+
+    margin-bottom: 18px;
+
+    display: inline-flex;
+
+    align-items: center;
+
+    justify-content: center;
+
+    border-radius: 14px;
+
+    background:
+        rgba(108, 99, 255, 0.16);
+
+    border:
+        1px solid rgba(108, 99, 255, 0.40);
+
+    color: var(--secondary);
+
+    font-family: 'Orbitron', sans-serif;
+
+    font-weight: 700;
+}
+
+
+/* ==========================================================
+   12. REGISTRATION AND CONTACT FORMS
+========================================================== */
+
+.register {
+
+    max-width: 900px;
+}
+
+
+.register-heading {
+
+    margin-bottom: 38px;
+
+    text-align: center;
+}
+
+
+.register-heading p {
+
+    color: var(--text);
+}
+
+
+#registrationForm,
+#contactForm {
+
+    width: 100%;
+
+    max-width: 700px;
+
+    margin: 0 auto;
+
+    padding: 35px;
+
+    border-radius: 22px;
+
+    background: var(--card);
+
+    border:
+        1px solid var(--border);
+
+    box-shadow:
+        0 20px 50px var(--shadow);
+
+    transition:
+        background 0.35s ease,
+        border-color 0.35s ease;
+}
+
+
+.form-group {
+
+    margin-bottom: 22px;
+}
+
+
+.form-group label {
+
+    display: block;
+
+    margin-bottom: 9px;
+
+    color: var(--text-main);
+
+    font-weight: 600;
+}
+
+
+.form-group input,
+.form-group textarea {
+
+    width: 100%;
+
+    padding:
+        14px 16px;
+
+    border-radius: 12px;
+
+    border:
+        1px solid var(--border);
+
+    background:
+        var(--surface);
+
+    color:
+        var(--text-main);
+
+    outline: none;
+
+    transition:
+        border-color 0.25s ease,
+        box-shadow 0.25s ease,
+        background 0.35s ease;
+}
+
+
+.form-group input::placeholder,
+.form-group textarea::placeholder {
+
+    color: var(--muted);
+}
+
+
+.form-group input:focus,
+.form-group textarea:focus {
+
+    border-color:
+        var(--secondary);
+
+    box-shadow:
+        0 0 0 3px rgba(0, 194, 255, 0.12);
+}
+
+
+/* ==========================================================
+   13. FORM VALIDATION STATES
+========================================================== */
+
+.form-group input.is-valid,
+.form-group textarea.is-valid {
+
+    border-color:
+        var(--success);
+
+    background:
+        rgba(34, 197, 94, 0.05);
+
+    box-shadow:
+        0 0 0 3px rgba(34, 197, 94, 0.10);
+}
+
+
+.form-group input.is-invalid,
+.form-group textarea.is-invalid {
+
+    border-color:
+        var(--danger);
+
+    background:
+        rgba(239, 68, 68, 0.05);
+
+    box-shadow:
+        0 0 0 3px rgba(239, 68, 68, 0.10);
+}
+
+
+.error-message {
+
+    display: block;
+
+    min-height: 22px;
+
+    margin-top: 7px;
+
+    color: var(--danger);
+
+    font-size: 0.85rem;
+}
+
+
+.form-success {
+
+    min-height: 24px;
+
+    margin-top: 18px;
+
+    color: var(--success);
+
+    text-align: center;
+
+    font-weight: 600;
+}
+
+
+/* ==========================================================
+   14. FORM BUTTONS
+========================================================== */
+
+.start-button,
+#registrationForm button,
+#contactForm button {
+
+    width: 100%;
+
+    padding:
+        15px 22px;
+
+    border: none;
+
+    border-radius: 13px;
+
+    background:
+        linear-gradient(135deg,
+            var(--primary),
+            var(--secondary));
+
+    color: #FFFFFF;
+
+    font-family: 'Orbitron', sans-serif;
+
+    font-weight: 700;
+
+    letter-spacing: 0.7px;
+
+    cursor: pointer;
+
+    transition:
+        transform 0.25s ease,
+        box-shadow 0.25s ease,
+        opacity 0.25s ease;
+}
+
+
+.start-button:hover,
+#registrationForm button:hover,
+#contactForm button:hover:not(:disabled) {
+
+    transform:
+        translateY(-3px);
+
+    box-shadow:
+        0 12px 30px rgba(0, 194, 255, 0.18);
+}
+
+
+#feedbackSubmit:disabled {
+
+    opacity: 0.42;
+
+    cursor: not-allowed;
+
+    transform: none;
+
+    box-shadow: none;
+}
+
+
+/* ==========================================================
+   15. DEVELOPER PROFILE
+========================================================== */
+
+.developer-profile {
+
+    width: 90%;
+
+    max-width: 1100px;
+
+    margin:
+        100px auto;
+}
+
+
+.developer-container {
+
+    display: grid;
+
+    grid-template-columns:
+        minmax(220px, 320px) minmax(0, 1fr);
+
+    align-items: center;
+
+    gap: 55px;
+
+    padding: 45px;
+
+    border-radius: 24px;
+
+    background: var(--card);
+
+    border:
+        1px solid var(--border);
+
+    box-shadow:
+        0 25px 60px var(--shadow);
+}
+
+
+.developer-image {
+
+    width: 100%;
+}
+
+
+.developer-image img {
+
+    width: 100%;
+
+    aspect-ratio:
+        1 / 1;
+
+    object-fit: cover;
+
+    border-radius: 20px;
+
+    border:
+        2px solid rgba(0, 194, 255, 0.25);
+}
+
+
+.developer-info {
+
+    min-width: 0;
+}
+
+
+.developer-info h2 {
+
+    margin-bottom: 10px;
+
+    color: var(--text-main);
+
+    font-family: 'Orbitron', sans-serif;
+
+    font-size: 2rem;
+}
+
+
+.developer-info h3 {
+
+    margin-bottom: 5px;
+
+    color: var(--secondary);
+
+    font-size: 1.3rem;
+}
+
+
+.developer-role {
+
+    margin-bottom: 20px;
+
+    color: var(--text-main);
+
+    font-weight: 600;
+}
+
+
+.developer-info>p {
+
+    margin-bottom: 14px;
+
+    color: var(--text);
+}
+
+
+.developer-links {
+
+    display: flex;
+
+    flex-wrap: wrap;
+
+    gap: 15px;
+
+    margin-top: 28px;
+}
+
+
+.developer-button {
+
+    display: inline-block;
+
+    padding:
+        13px 22px;
+
+    border-radius: 12px;
+
+    border:
+        1px solid var(--secondary);
+
+    background:
+        var(--secondary);
+
+    color: #FFFFFF;
+
+    font-weight: 600;
+
+    transition:
+        transform 0.25s ease,
+        box-shadow 0.25s ease;
+}
+
+
+.developer-button:hover {
+
+    transform:
+        translateY(-3px);
+
+    box-shadow:
+        0 10px 25px rgba(0, 194, 255, 0.20);
+}
+
+
+.secondary-button {
+
+    background: transparent;
+
+    color: var(--secondary);
+}
+
+
+/* ==========================================================
+   16. QUIZ PAGE HEADER
+========================================================== */
+
+.game-header {
+
+    width: 90%;
+
+    max-width: 1000px;
+
+    margin:
+        130px auto 30px;
+
+    text-align: center;
+}
+
+
+.game-header h1 {
+
+    margin-bottom: 10px;
+
+    color: var(--text-main);
+
+    font-family: 'Orbitron', sans-serif;
+
+    font-size:
+        clamp(1.8rem, 4vw, 2.5rem);
+}
+
+
+.game-header p {
+
+    color: var(--text);
+}
+
+
+/* ==========================================================
+   17. QUIZ STATISTICS
+========================================================== */
+
+.game-stats {
+
+    width: 90%;
+
+    max-width: 1000px;
+
+    margin:
+        30px auto;
+
+    display: grid;
+
+    grid-template-columns:
+        repeat(3, 1fr);
+
+    gap: 18px;
+}
+
+
+.stat-card {
+
+    min-width: 0;
+
+    padding: 22px;
+
+    text-align: center;
+
+    border-radius: 18px;
+
+    background: var(--card);
+
+    border:
+        1px solid var(--border);
+
+    box-shadow:
+        0 12px 30px var(--shadow);
+}
+
+
+.stat-card h3 {
+
+    margin-bottom: 8px;
+
+    color: var(--text);
+
+    font-size: 0.85rem;
+
+    letter-spacing: 0.8px;
+}
+
+
+.stat-card span {
+
+    color: var(--secondary);
+
+    font-family: 'Orbitron', sans-serif;
+
+    font-size: 1.75rem;
+}
+
+
+/* ==========================================================
+   18. QUIZ PROGRESS
+========================================================== */
+
+.progress-section {
+
+    width: 90%;
+
+    max-width: 1000px;
+
+    margin:
+        30px auto;
+}
+
+
+.progress-heading {
+
+    margin-bottom: 10px;
+
+    display: flex;
+
+    align-items: center;
+
+    justify-content: space-between;
+
+    gap: 20px;
+}
+
+
+.progress-heading h3 {
+
+    color: var(--text-main);
+}
+
+
+.progress-heading p,
+.progress-section p {
+
+    color: var(--text);
+}
+
+
+.progress-bar {
+
+    width: 100%;
+
+    height: 14px;
+
+    overflow: hidden;
+
+    border-radius: 999px;
+
+    background:
+        var(--surface-light);
+}
+
+
+#progressFill {
+
+    width: 0;
+
+    height: 100%;
+
+    border-radius: inherit;
+
+    background:
+        linear-gradient(90deg,
+            var(--primary),
+            var(--secondary));
+
+    transition:
+        width 0.4s ease;
+}
+
+
+/* ==========================================================
+   19. QUIZ CARD
+========================================================== */
+
+.quiz-container {
+
+    width: 90%;
+
+    max-width: 1000px;
+
+    margin:
+        40px auto 100px;
+}
+
+
+.quiz-card {
+
+    width: 100%;
+
+    overflow: hidden;
+
+    padding: 38px;
+
+    border-radius: 24px;
+
+    background: var(--card);
+
+    border:
+        1px solid var(--border);
+
+    box-shadow:
+        0 25px 60px var(--shadow);
+}
+
+
+.quiz-card h2 {
+
+    margin-bottom: 18px;
+
+    color: var(--secondary);
+
+    font-family: 'Orbitron', sans-serif;
+}
+
+
+.quiz-card>p {
+
+    margin-bottom: 30px;
+
+    color: var(--text);
+
+    font-size: 1.03rem;
+}
+
+
+/* ==========================================================
+   20. NORMAL QUIZ ANSWERS
+========================================================== */
+
+.answers {
+
+    display: grid;
+
+    grid-template-columns:
+        repeat(2,
+            minmax(0, 1fr));
+
+    gap: 16px;
+
+    margin-top: 25px;
+}
+
+
+.answer-btn {
+
+    width: 100%;
+
+    min-width: 0;
+
+    padding: 18px;
+
+    border-radius: 14px;
+
+    border:
+        1px solid var(--border);
+
+    background:
+        var(--surface);
+
+    color:
+        var(--text-main);
+
+    text-align: left;
+
+    cursor: pointer;
+
+    transition:
+        transform 0.25s ease,
+        border-color 0.25s ease,
+        background 0.25s ease,
+        box-shadow 0.25s ease;
+}
+
+
+.answer-btn:hover {
+
+    transform:
+        translateY(-4px);
+
+    border-color:
+        var(--secondary);
+
+    background:
+        var(--surface-light);
+
+    box-shadow:
+        0 12px 28px rgba(0, 194, 255, 0.10);
+}
+
+
+/* ==========================================================
+   21. QUIZ NAVIGATION BUTTONS
+========================================================== */
+
+.quiz-buttons {
+
+    display: flex;
+
+    justify-content:
+        space-between;
+
+    gap: 15px;
+
+    margin-top: 30px;
+}
+
+
+.quiz-buttons button {
+
+    flex: 1;
+
+    padding:
+        14px 20px;
+
+    border: none;
+
+    border-radius: 12px;
+
+    background:
+        var(--primary);
+
+    color: #FFFFFF;
+
+    font-weight: 600;
+
+    cursor: pointer;
+
+    transition:
+        transform 0.25s ease,
+        background 0.25s ease,
+        opacity 0.25s ease;
+}
+
+
+.quiz-buttons button:hover:not(:disabled) {
+
+    transform:
+        translateY(-2px);
+
+    background:
+        var(--secondary);
+}
+
+
+.quiz-buttons button:disabled {
+
+    opacity: 0.38;
+
+    cursor: not-allowed;
+
+    transform: none;
+}
+
+
+/* ==========================================================
+   22. MISSION 7 - IMAGE HOTSPOT
+========================================================== */
+
+#hotspotContainer {
+
+    width: 100%;
+
+    max-width: 100%;
+}
+
+
+.hotspot-instructions {
+
+    width: 100%;
+
+    margin-bottom: 20px;
+
+    padding: 18px;
+
+    text-align: center;
+
+    border-radius: 14px;
+
+    background:
+        var(--surface);
+
+    border:
+        1px solid var(--border);
+}
+
+
+.hotspot-instructions h3 {
+
+    margin-bottom: 8px;
+
+    color: var(--secondary);
+
+    font-family:
+        'Orbitron',
+        sans-serif;
+}
+
+
+.hotspot-instructions p {
+
+    color: var(--text);
+}
+
+
+.hotspot-image {
+
+    position: relative;
+
+    width: 100%;
+
+    max-width: 750px;
+
+    margin:
+        25px auto;
+
+    overflow: hidden;
+
+    border-radius: 18px;
+
+    border:
+        1px solid var(--border);
+
+    box-shadow:
+        0 20px 45px var(--shadow);
+}
+
+
+.hotspot-image img {
+
+    width: 100%;
+
+    height: auto;
+}
+
+
+#computerLabHotspot {
+
+    position: absolute;
+
+    top: 45%;
+
+    left: 62%;
+
+    width: 70px;
+
+    height: 70px;
+
+    padding: 0;
+
+    border:
+        3px solid var(--secondary);
+
+    border-radius: 50%;
+
+    background:
+        rgba(0, 194, 255, 0.15);
+
+    cursor: pointer;
+
+    box-shadow:
+        0 0 0 8px rgba(0, 194, 255, 0.08),
+        0 0 25px rgba(0, 194, 255, 0.50);
+
+    animation:
+        hotspotPulse 1.6s infinite;
+
+    transition:
+        transform 0.25s ease,
+        background 0.25s ease,
+        border-color 0.25s ease;
+}
+
+
+#computerLabHotspot:hover {
+
+    transform:
+        scale(1.12);
+
+    background:
+        rgba(0, 194, 255, 0.30);
+}
+
+
+#computerLabHotspot .hotspot-correct,
+#computerLabHotspot.hotspot-correct {
+
+    border-color:
+        var(--success);
+
+    background:
+        rgba(34, 197, 94, 0.40);
+
+    animation: none;
+}
+
+
+.media-feedback {
+
+    min-height: 28px;
+
+    margin-top: 15px;
+
+    text-align: center;
+
+    color:
+        var(--secondary);
+
+    font-weight: 600;
+}
+
+
+@keyframes hotspotPulse {
+
+    0% {
+
+        box-shadow:
+            0 0 0 0 rgba(0, 194, 255, 0.45),
+            0 0 20px rgba(0, 194, 255, 0.40);
+
+    }
+
+    70% {
+
+        box-shadow:
+            0 0 0 20px rgba(0, 194, 255, 0),
+            0 0 30px rgba(0, 194, 255, 0.55);
+
+    }
+
+    100% {
+
+        box-shadow:
+            0 0 0 0 rgba(0, 194, 255, 0),
+            0 0 20px rgba(0, 194, 255, 0.40);
+
+    }
+
+}
+
+
+/* ==========================================================
+   23. MISSION 8 - VIDEO
+========================================================== */
+
+#videoMissionContainer {
+
+    width: 100%;
+
+    max-width: 100%;
+
+    overflow: hidden;
+}
+
+
+.video-instructions {
+
+    width: 100%;
+
+    max-width: 800px;
+
+    margin:
+        0 auto 20px;
+
+    padding: 18px;
+
+    text-align: center;
+
+    border-radius: 14px;
+
+    background:
+        var(--surface);
+
+    border:
+        1px solid var(--border);
+}
+
+
+.video-instructions h3 {
+
+    margin-bottom: 8px;
+
+    color:
+        var(--secondary);
+
+    font-family:
+        'Orbitron',
+        sans-serif;
+}
+
+
+.video-instructions p {
+
+    color: var(--text);
+}
+
+
+.mission-video {
+
+    display: block;
+
+    width: 100%;
+
+    max-width: 100%;
+
+    height: auto;
+
+    margin:
+        25px auto;
+
+    border-radius: 18px;
+
+    border:
+        1px solid var(--border);
+
+    background: #000;
+
+    box-shadow:
+        0 20px 45px var(--shadow),
+        0 0 25px rgba(0, 194, 255, 0.10);
+}
+
+
+.video-decision {
+
+    width: 100%;
+
+    max-width: 800px;
+
+    margin:
+        25px auto 0;
+
+    padding: 28px;
+
+    border-radius: 18px;
+
+    background:
+        var(--surface);
+
+    border:
+        1px solid rgba(0, 194, 255, 0.25);
+}
+
+
+.video-decision h3 {
+
+    margin-bottom: 12px;
+
+    color: var(--secondary);
+
+    font-family:
+        'Orbitron',
+        sans-serif;
+}
+
+
+.video-decision p {
+
+    color: var(--text);
+}
+
+
+.video-answer-grid {
+
+    display: grid;
+
+    grid-template-columns:
+        repeat(2,
+            minmax(0, 1fr));
+
+    gap: 14px;
+
+    margin-top: 22px;
+}
+
+
+.video-answer {
+
+    width: 100%;
+
+    min-width: 0;
+
+    padding: 16px;
+
+    border-radius: 14px;
+
+    border:
+        1px solid var(--border);
+
+    background:
+        var(--surface-light);
+
+    color:
+        var(--text-main);
+
+    cursor: pointer;
+
+    transition:
+        transform 0.25s ease,
+        border-color 0.25s ease,
+        background 0.25s ease;
+}
+
+
+.video-answer:hover:not(:disabled) {
+
+    transform:
+        translateY(-3px);
+
+    border-color:
+        var(--secondary);
+}
+
+
+.video-answer.selected {
+
+    border-color:
+        var(--success);
+
+    background:
+        rgba(34, 197, 94, 0.12);
+}
+
+
+/* ==========================================================
+   24. TIMER STATES
+========================================================== */
+
+#timer {
+
+    transition:
+        color 0.3s ease,
+        transform 0.3s ease,
+        text-shadow 0.3s ease;
+}
+
+
+#timer.timer-warning {
+
+    color:
+        var(--warning);
+
+    text-shadow:
+        0 0 15px rgba(250, 204, 21, 0.40);
+}
+
+
+#timer.timer-danger {
+
+    color:
+        var(--danger);
+
+    font-weight: 700;
+
+    animation:
+        timerPulse 0.8s infinite;
+
+    text-shadow:
+        0 0 18px rgba(239, 68, 68, 0.55);
+}
+
+
+@keyframes timerPulse {
+
+    0%,
+    100% {
+        transform:
+            scale(1);
+    }
+
+    50% {
+        transform:
+            scale(1.10);
+    }
+
+}
+
+
+/* ==========================================================
+   25. QUIZ TIMEOUT
+========================================================== */
+
+.timeout-message {
+
+    margin-bottom: 30px;
+
+    padding: 24px;
+
+    text-align: center;
+
+    border-radius: 18px;
+
+    border:
+        1px solid rgba(239, 68, 68, 0.45);
+
+    background:
+        rgba(239, 68, 68, 0.10);
+
+    animation:
+        timeoutAppear 0.4s ease;
+}
+
+
+.timeout-message h3 {
+
+    margin-bottom: 8px;
+
+    color:
+        var(--danger);
+
+    font-family:
+        'Orbitron',
+        sans-serif;
+}
+
+
+.timeout-message p {
+
+    color: var(--text);
+}
+
+
+.quiz-locked {
+
+    opacity: 0.45;
+
+    cursor: not-allowed;
+}
+
+
+@keyframes timeoutAppear {
+
+    from {
+
+        opacity: 0;
+
+        transform:
+            translateY(-15px);
+
+    }
+
+    to {
+
+        opacity: 1;
+
+        transform:
+            translateY(0);
+
+    }
+
+}
+
+
+/* ==========================================================
+   26. CONTACT PAGE
+========================================================== */
+
+.contact-page {
+
+    width: 90%;
+
+    max-width: 800px;
+
+    margin:
+        140px auto 90px;
+}
+
+
+.contact-heading {
+
+    margin-bottom: 35px;
+
+    text-align: center;
+}
+
+
+.contact-heading h1 {
+
+    margin-bottom: 10px;
+
+    color:
+        var(--text-main);
+
+    font-family:
+        'Orbitron',
+        sans-serif;
+
+    font-size:
+        clamp(2rem, 5vw, 2.5rem);
+}
+
+
+.contact-heading p {
+
+    color: var(--text);
+}
+
+
+/* ==========================================================
+   27. CONTACT RATING
+========================================================== */
+
+.contact-rating {
+
+    margin-top: 35px;
+
+    padding: 25px;
+
+    text-align: center;
+
+    border-radius: 18px;
+
+    background:
+        var(--card);
+
+    border:
+        1px solid var(--border);
+}
+
+
+.contact-rating>p {
+
+    margin-bottom: 12px;
+
+    color: var(--text);
+}
+
+
+.rating {
+
+    display: flex;
+
+    flex-wrap: wrap;
+
+    justify-content: center;
+
+    gap: 8px;
+}
+
+
+.star {
+
+    padding: 4px;
+
+    border: none;
+
+    background: transparent;
+
+    color:
+        var(--muted);
+
+    font-size: 2rem;
+
+    line-height: 1;
+
+    cursor: pointer;
+
+    transition:
+        color 0.2s ease,
+        transform 0.2s ease;
+}
+
+
+.star:hover {
+
+    transform:
+        translateY(-3px) scale(1.05);
+}
+
+
+.star.selected {
+
+    color:
+        var(--warning);
+}
+
+
+.rating-feedback {
+
+    min-height: 24px;
+
+    margin-top: 10px;
+
+    color:
+        var(--secondary);
+}
+
+
+/* ==========================================================
+   28. RESULTS CANVAS
+========================================================== */
+
+#radarCanvas {
+
+    display: block;
+
+    width: 100%;
+
+    max-width: 700px;
+
+    height: auto;
+
+    margin:
+        30px auto;
+
+    border-radius: 20px;
+
+    background:
+        var(--card);
+
+    border:
+        1px solid var(--border);
+}
+
+
+/* ==========================================================
+   29. FOOTER
+========================================================== */
+
+footer {
+
+    margin-top: 100px;
+
+    background:
+        var(--background-dark);
+
+    border-top:
+        1px solid rgba(108, 99, 255, 0.35);
+
+    transition:
+        background 0.35s ease;
+}
+
+
+.footer-container {
+
+    width: 90%;
+
+    max-width: 1200px;
+
+    margin: 0 auto;
+
+    padding:
+        55px 0 45px;
+
+    display: grid;
+
+    grid-template-columns:
+        repeat(auto-fit,
+            minmax(220px, 1fr));
+
+    gap: 40px;
+}
+
+
+.footer-column h2 {
+
+    margin-bottom: 18px;
+
+    color:
+        var(--secondary);
+
+    font-family:
+        'Orbitron',
+        sans-serif;
+}
+
+
+.footer-column h3 {
+
+    margin-bottom: 18px;
+
+    color:
+        var(--text-main);
+}
+
+
+.footer-column p {
+
+    margin-bottom: 8px;
+
+    color:
+        var(--text);
+}
+
+
+.footer-column ul {
+
+    list-style: none;
+}
+
+
+.footer-column li {
+
+    margin-bottom: 10px;
+}
+
+
+.footer-column a {
+
+    color:
+        var(--text);
+
+    transition:
+        color 0.25s ease,
+        padding-left 0.25s ease;
+}
+
+
+.footer-column a:hover {
+
+    padding-left: 5px;
+
+    color:
+        var(--secondary);
+}
+
+
+footer hr {
+
+    border: none;
+
+    border-top:
+        1px solid var(--border);
+}
+
+
+.copyright {
+
+    padding: 22px;
+
+    text-align: center;
+
+    color:
+        var(--muted);
+
+    font-size: 0.9rem;
+}
+
+
+/* ==========================================================
+   30. TABLET
+========================================================== */
+
+@media (max-width: 900px) {
+
+    .developer-container {
+
+        grid-template-columns:
+            minmax(190px, 240px) minmax(0, 1fr);
+
+        gap: 35px;
+
+        padding: 35px;
+    }
+
+}
+
+
+/* ==========================================================
+   31. MOBILE
+========================================================== */
+
+@media (max-width: 768px) {
+
+    /* Navigation */
+
+    .navbar {
+
+        width: 92%;
+    }
+
+
+    .hamburger {
+
+        display: flex;
+    }
+
+
+    .nav-links {
+
+        position: absolute;
+
+        top: 80px;
+
+        left: 0;
+
+        width: 100%;
+
+        max-height: 0;
+
+        overflow: hidden;
+
+        padding: 0;
+
+        flex-direction: column;
+
+        gap: 0;
+
+        background:
+            var(--background);
+
+        border-bottom:
+            1px solid var(--border);
+
+        transition:
+            max-height 0.4s ease,
+            padding 0.4s ease,
+            background 0.35s ease;
+    }
+
+
+    .nav-links.active {
+
+        max-height: 450px;
+
+        padding:
+            12px 0 20px;
+    }
+
+
+    .nav-links li {
+
+        width: 100%;
+
+        justify-content: center;
+
+        text-align: center;
+    }
+
+
+    .nav-links a {
+
+        display: block;
+
+        width: 100%;
+
+        padding:
+            13px 20px;
+    }
+
+
+    .nav-links a::after {
+
+        display: none;
+    }
+
+    /* ==========================================================
+   RESULTS NAVIGATION VISIBILITY
+========================================================== */
+
+    /*
+   Results is hidden until the player has completed
+   the SkillQuest assessment.
+*/
+
+    .results-nav-hidden {
+        display: none !important;
+    }
+
+    /*
+       Theme toggle remains after Contact
+       inside the opened mobile menu.
+    */
+
+    .theme-toggle-item {
+
+        width: 100%;
+
+        margin:
+            8px 0 4px;
+
+        padding:
+            10px 0;
+    }
+
+
+    /* Hero */
+
+    .hero {
+
+        min-height: auto;
+
+        padding:
+            135px 6% 80px;
+    }
+
+
+    .hero h1 {
+
+        font-size:
+            clamp(2.5rem,
+                12vw,
+                3.5rem);
+    }
+
+
+    .hero p {
+
+        font-size:
+            0.98rem;
+    }
+
+
+    /* Cards */
+
+    .cards {
+
+        grid-template-columns:
+            1fr;
+    }
+
+
+    /* Forms */
+
+    #registrationForm,
+    #contactForm {
+
+        padding: 25px;
+    }
+
+
+    /* Developer */
+
+    .developer-profile {
+
+        width: 92%;
+
+        margin:
+            70px auto;
+    }
+
+
+    .developer-container {
+
+        grid-template-columns:
+            1fr;
+
+        gap: 30px;
+
+        padding: 25px;
+    }
+
+
+    .developer-image {
+
+        max-width: 260px;
+
+        margin:
+            0 auto;
+    }
+
+
+    .developer-info {
+
+        text-align: center;
+    }
+
+
+    .developer-links {
+
+        justify-content:
+            center;
+    }
+
+
+    /* Quiz statistics */
+
+    .game-stats {
+
+        width: 92%;
+
+        grid-template-columns:
+            1fr;
+    }
+
+
+    .progress-section {
+
+        width: 92%;
+    }
+
+
+    .progress-heading {
+
+        align-items:
+            flex-start;
+
+        flex-direction:
+            column;
+
+        gap: 4px;
+    }
+
+
+    /* Quiz */
+
+    .quiz-container {
+
+        width: 94%;
+    }
+
+
+    .quiz-card {
+
+        padding: 24px;
+    }
+
+
+    .answers {
+
+        grid-template-columns:
+            1fr;
+    }
+
+
+    .quiz-buttons {
+
+        flex-direction:
+            column;
+    }
+
+
+    /* Hotspot */
+
+    #computerLabHotspot {
+
+        width: 54px;
+
+        height: 54px;
+    }
+
+
+    /* Video */
+
+    .mission-video {
+
+        width: 100%;
+
+        margin:
+            18px 0;
+
+        border-radius:
+            14px;
+    }
+
+
+    .video-decision {
+
+        padding: 20px;
+    }
+
+
+    .video-answer-grid {
+
+        grid-template-columns:
+            1fr;
+    }
+
+
+    /* Contact */
+
+    .contact-page {
+
+        width: 92%;
+
+        margin-top:
+            110px;
+    }
+
+
+    /* Footer */
+
+    .footer-container {
+
+        width: 92%;
+
+        grid-template-columns:
+            1fr;
+
+        text-align: center;
+    }
+
+
+    .footer-column a:hover {
+
+        padding-left: 0;
+    }
+
+}
+
+
+/* ==========================================================
+   32. SMALL PHONES
+========================================================== */
+
+@media (max-width: 480px) {
+
+    .hero {
+
+        padding:
+            120px 5% 65px;
+    }
+
+
+    .hero-button {
+
+        width: 100%;
+
+        max-width: 320px;
+
+        padding:
+            14px 20px;
+    }
+
+
+    .why,
+    .features,
+    .mission,
+    .register,
+    .how-it-works {
+
+        width: 94%;
+
+        margin:
+            65px auto;
+    }
+
+
+    #registrationForm,
+    #contactForm {
+
+        padding: 19px;
+
+        border-radius:
+            17px;
+    }
+
+
+    .developer-container {
+
+        padding: 20px;
+    }
+
+
+    .developer-image {
+
+        max-width: 210px;
+    }
+
+
+    .developer-links {
+
+        flex-direction:
+            column;
+    }
+
+
+    .developer-button {
+
+        width: 100%;
+
+        text-align: center;
+    }
+
+
+    .game-header {
+
+        width: 94%;
+
+        margin-top:
+            110px;
+    }
+
+
+    .quiz-card {
+
+        padding: 17px;
+
+        border-radius:
+            18px;
+    }
+
+
+    .answer-btn {
+
+        padding: 15px;
+    }
+
+
+    .hotspot-instructions {
+
+        padding: 14px;
+    }
+
+
+    #computerLabHotspot {
+
+        width: 46px;
+
+        height: 46px;
+
+        border-width:
+            2px;
+    }
+
+
+    .video-instructions {
+
+        padding: 14px;
+
+        font-size:
+            0.9rem;
+    }
+
+
+    .video-decision {
+
+        padding: 16px;
+    }
+
+
+    .video-answer {
+
+        padding: 14px;
+
+        font-size:
+            0.92rem;
+    }
+
+
+    .mission-video {
+
+        border-radius:
+            11px;
+    }
+
+
+    .contact-page {
+
+        width: 94%;
+
+        margin-top:
+            100px;
+    }
+
+
+    .star {
+
+        font-size:
+            1.75rem;
+    }
+
+
+    footer {
+
+        margin-top:
+            70px;
+    }
+
+}
+
+
+/* ==========================================================
+   33. ACCESSIBILITY
+========================================================== */
+
+@media (prefers-reduced-motion: reduce) {
+
+    *,
+    *::before,
+    *::after {
+
+        scroll-behavior:
+            auto !important;
+
+        animation-duration:
+            0.01ms !important;
+
+        animation-iteration-count:
+            1 !important;
+
+        transition-duration:
+            0.01ms !important;
+    }
+
+}
