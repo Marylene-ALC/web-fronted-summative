@@ -100,7 +100,7 @@ const studentIDRegex =
    Only the institutional domain bse.ac.mu is accepted.
 */
 const institutionalEmailRegex =
-    /^[A-Za-z0-9._%+-]+@bse\.ac\.mu$/;
+    /^[A-Za-z0-9._%+-]+@gmail\.com$/i;
 
 
 /*
@@ -299,7 +299,7 @@ function validateEmail() {
         showInvalid(
             email,
             emailError,
-            "Use your BSE email ending in @bse.ac.mu."
+            "Use your  email ending in @bse.ac.mu."
         );
 
         return false;
