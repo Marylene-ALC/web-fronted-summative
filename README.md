@@ -460,40 +460,6 @@ Controls interactive multimedia missions, including:
 - Video decision point.
 - Final mission completion.
 
----
-
-# How to Run the Project
-
-SkillQuest is a front-end web application and does not currently require a backend server.
-
-## Option 1: Open Locally
-
-Clone or download the project and open:
-
-```text
-index.html
-```
-
-in a modern web browser.
-
-## Option 2: Visual Studio Code Live Server
-
-For the best development experience:
-
-1. Open the SkillQuest project folder in Visual Studio Code.
-2. Install the Live Server extension if necessary.
-3. Right-click `index.html`.
-4. Select **Open with Live Server**.
-5. SkillQuest will open in the browser.
-
-A local development address may look similar to:
-
-```text
-http://127.0.0.1:5500/
-```
-
----
-
 # Browser Requirements
 
 SkillQuest is intended for modern browsers supporting:
@@ -507,14 +473,6 @@ SkillQuest is intended for modern browsers supporting:
 - HTML5 Canvas.
 - HTML5 Video.
 
-Recommended browsers include recent versions of:
-
-- Google Chrome.
-- Microsoft Edge.
-- Mozilla Firefox.
-- Safari.
-
----
 
 # User Journey
 
@@ -552,83 +510,6 @@ Results Unlocked
 Skill Profile
 ```
 
----
-
-# Accessibility Considerations
-
-The project includes several accessibility-oriented features, including:
-
-- Semantic HTML elements.
-- Form labels.
-- Alternative text for images.
-- Accessible button elements.
-- Keyboard focus states.
-- Responsive text and controls.
-- Reduced-motion support.
-- High-contrast dark and light themes.
-- Mobile-friendly interactive controls.
-
-Further accessibility testing and improvement can be performed in future versions.
-
----
-
-# Design Philosophy
-
-SkillQuest combines educational assessment with elements commonly associated with games.
-
-The interface uses:
-
-- Mission-based progression.
-- XP.
-- Progress indicators.
-- Countdown pressure.
-- Interactive challenges.
-- Visual feedback.
-- Multimedia.
-- Unlockable results.
-
-The intention is not to create a traditional video game, but to make the assessment experience more engaging and memorable.
-
----
-
-# Future Improvements
-
-Possible future versions of SkillQuest could include:
-
-- User accounts.
-- Database integration.
-- Backend authentication.
-- Cloud-based result storage.
-- Additional missions.
-- Randomized mission questions.
-- Difficulty levels.
-- Achievement badges.
-- Sound effects.
-- Background music controls.
-- More interactive video scenarios.
-- Additional image challenges.
-- Animated XP rewards.
-- Leaderboards.
-- Downloadable result reports.
-- Result sharing.
-- Lecturer or administrator dashboards.
-- Improved accessibility testing.
-- More detailed skill analytics.
-- Progressive Web App support.
-
----
-
-# Current Limitations
-
-The current version is primarily a front-end implementation.
-
-Because browser `localStorage` is used, player information and results are stored locally on the user's device rather than in a centralized database.
-
-Clearing browser storage may therefore remove saved application data.
-
-A future version could introduce a backend and database for persistent user accounts and result storage.
-
----
 
 # Development
 
@@ -644,34 +525,14 @@ SkillQuest was designed and developed as a software engineering project focused 
 - Data visualization.
 - User experience design.
 
----
 
 # Developer
 
-**Your Name**
+Ineza Sugira Aimee Marylene
 
 Bachelor of Software Engineering
+African Leadership College of Higher Education
 
-GitHub: Add your GitHub profile URL here.
 
----
-
-# License
-
-This project was created for educational and academic purposes.
-
-Unless otherwise stated, the project source code and original SkillQuest content remain the property of the developer.
-
----
-
-# Acknowledgements
-
-SkillQuest was developed using standard web technologies and modern browser APIs.
-
-Special consideration was given to creating an experience that demonstrates how traditional assessments can be transformed through interaction, responsive design, multimedia, and gamification.
-
----
-
-## SkillQuest
 
 **Every Challenge Reveals Your Strength.**
