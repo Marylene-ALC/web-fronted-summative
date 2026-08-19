@@ -22,9 +22,7 @@ const contactSuccess =
     document.getElementById("contactSuccess");
 
 
-/* ==========================================================
-   ERROR MESSAGE ELEMENTS
-========================================================== */
+//    ERROR MESSAGE ELEMENTS
 
 const contactNameError =
     document.getElementById("contactNameError");
@@ -39,19 +37,13 @@ const messageError =
     document.getElementById("messageError");
 
 
-/* ==========================================================
-   REGULAR EXPRESSIONS
-========================================================== */
+//    REGULAR EXPRESSIONS
+
 
 /*
    Name:
    Allows letters, spaces, apostrophes and hyphens.
 
-   Examples:
-   Alex Morgan
-   Jean-Pierre Louis
-   O'Connor
-*/
 const nameRegex =
     /^[A-Za-zÀ-ÖØ-öø-ÿ]+(?:[\s'-][A-Za-zÀ-ÖØ-öø-ÿ]+)+$/;
 
@@ -74,9 +66,7 @@ const phoneRegex =
     /^5\d{7}$/;
 
 
-/* ==========================================================
-   HELPER FUNCTIONS
-========================================================== */
+//    HELPER FUNCTIONS
 
 /*
    Marks an input as valid.
@@ -111,9 +101,7 @@ function setInvalid(
 }
 
 
-/* ==========================================================
-   NAME VALIDATION
-========================================================== */
+/* NAME VALIDATION */
 
 function validateContactName() {
 
@@ -157,9 +145,7 @@ function validateContactName() {
 }
 
 
-/* ==========================================================
-   EMAIL VALIDATION
-========================================================== */
+/*EMAIL VALIDATION */
 
 function validateContactEmail() {
 
@@ -203,9 +189,7 @@ function validateContactEmail() {
 }
 
 
-/* ==========================================================
-   PHONE VALIDATION
-========================================================== */
+/* PHONE VALIDATION */
 
 function validateContactPhone() {
 
@@ -249,9 +233,7 @@ function validateContactPhone() {
 }
 
 
-/* ==========================================================
-   MESSAGE VALIDATION
-========================================================== */
+/* MESSAGE VALIDATION */
 
 function validateMessage() {
 
@@ -295,9 +277,7 @@ function validateMessage() {
 }
 
 
-/* ==========================================================
-   CHECK ENTIRE FORM
-========================================================== */
+/* CHECK ENTIRE FORM */
 
 function updateSubmitButton() {
 
@@ -342,9 +322,7 @@ function updateSubmitButton() {
 }
 
 
-/* ==========================================================
-   REAL-TIME EVENT LISTENERS
-========================================================== */
+/* REAL-TIME EVENT LISTENERS */
 
 /*
    Name validates while the user types.
@@ -406,9 +384,7 @@ message.addEventListener(
 );
 
 
-/* ==========================================================
-   BLUR VALIDATION
-========================================================== */
+/*  BLUR VALIDATION */
 
 /*
    blur also validates when the user leaves a field.
@@ -434,9 +410,7 @@ message.addEventListener(
 );
 
 
-/* ==========================================================
-   FORM SUBMISSION
-========================================================== */
+/* FORM SUBMISSION */
 
 contactForm.addEventListener(
     "submit",
