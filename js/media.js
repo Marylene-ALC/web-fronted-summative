@@ -1,24 +1,7 @@
-/* ==========================================================
-   SKILLQUEST
-   INTERACTIVE MEDIA ENGINE
-
-   Description:
-   Controls the two interactive media missions:
-
-   Mission 7:
-   Interactive image hotspot.
-
-   Mission 8:
-   HTML5 video scenario with an automatic timestamp pause.
-
-   The final video mission also completes the assessment,
-   saves the player's progress and unlocks the Results page.
-========================================================== */
 
 
-/* ==========================================================
-   MISSION 7 - IMAGE HOTSPOT ELEMENTS
-========================================================== */
+
+/* MISSION 7 - IMAGE HOTSPOT ELEMENTS */
 
 const computerLabHotspot =
     document.getElementById("computerLabHotspot");
@@ -33,9 +16,7 @@ const hotspotFeedback =
 let hotspotAnswered = false;
 
 
-/* ==========================================================
-   MISSION 7 - HOTSPOT EVENT
-========================================================== */
+/* MISSION 7 - HOTSPOT EVENT */
 
 if (computerLabHotspot) {
 
@@ -133,9 +114,7 @@ if (computerLabHotspot) {
 
 
 
-/* ==========================================================
-   MISSION 8 - VIDEO ELEMENTS
-========================================================== */
+/* MISSION 8 - VIDEO ELEMENTS*/
 
 const missionVideo =
     document.getElementById("missionVideo");
@@ -150,9 +129,7 @@ const videoAnswers =
     document.querySelectorAll(".video-answer");
 
 
-/* ==========================================================
-   VIDEO SETTINGS
-========================================================== */
+/* VIDEO SETTINGS */
 
 /*
    The video automatically pauses when it reaches
@@ -161,7 +138,7 @@ const videoAnswers =
    Change this number if you want the pause to happen
    earlier or later in the video.
 */
-const VIDEO_PAUSE_TIME = 5;
+const VIDEO_PAUSE_TIME = 24;
 
 
 /*
@@ -262,9 +239,7 @@ function prepareVideoMission() {
 
 
 
-/* ==========================================================
-   VIDEO TIMESTAMP TRIGGER
-========================================================== */
+/* VIDEO TIMESTAMP TRIGGER */
 
 if (missionVideo) {
 
@@ -323,9 +298,7 @@ if (missionVideo) {
 
 
 
-/* ==========================================================
-   VIDEO ANSWER EVENTS
-========================================================== */
+/* VIDEO ANSWER EVENTS */
 
 videoAnswers.forEach(
     function (button) {
@@ -453,9 +426,7 @@ videoAnswers.forEach(
 
 
 
-/* ==========================================================
-   COMPLETE SKILLQUEST
-========================================================== */
+/* COMPLETE SKILLQUEST */
 
 function completeSkillQuest() {
 
@@ -564,9 +535,7 @@ function completeSkillQuest() {
 
 
 
-/* ==========================================================
-   VIDEO FINISHED
-========================================================== */
+/* VIDEO FINISHED */
 
 if (missionVideo) {
 
