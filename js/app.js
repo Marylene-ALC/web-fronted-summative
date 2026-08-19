@@ -1,8 +1,5 @@
-/* ===========================================================
-   MOBILE NAVIGATION
 
-   Opens and closes the hamburger menu.
-=========================================================== */
+//    MOBILE NAVIGATION Opens and closes the hamburger menu.
 
 const hamburger = document.getElementById("hamburger");
 
@@ -14,9 +11,7 @@ hamburger.addEventListener("click", () => {
 
 });
 
-/* ==========================================================
-   THEME TOGGLE
-========================================================== */
+//    THEME TOGGLE
 
 const themeToggle =
     document.getElementById("themeToggle");
@@ -37,10 +32,6 @@ if (savedTheme === "light") {
 
 }
 
-
-/*
-   Toggle between dark and light mode.
-*/
 if (themeToggle) {
 
     themeToggle.addEventListener(
@@ -70,9 +61,8 @@ if (themeToggle) {
 
 }
 
-/* ==========================================================
-   RESULTS NAVIGATION
-========================================================== */
+
+//    RESULTS NAVIGATION
 
 const resultsNavItem =
     document.getElementById("resultsNavItem");
