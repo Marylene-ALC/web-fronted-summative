@@ -1,19 +1,4 @@
-/* ==========================================================
-   SKILLQUEST
-   CONTACT FORM VALIDATION
 
-   Description:
-   Provides real-time inline validation for the contact
-   and feedback form.
-
-   The Send Feedback button remains disabled until all
-   required fields contain valid information.
-========================================================== */
-
-
-/* ==========================================================
-   FORM ELEMENTS
-========================================================== */
 
 const contactForm =
     document.getElementById("contactForm");

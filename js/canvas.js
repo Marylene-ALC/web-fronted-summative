@@ -1,19 +1,4 @@
-/* ==========================================================
-   SKILLQUEST
-   CANVAS RADAR CHART
 
-   Author: Your Name
-
-   Description:
-   Draws an animated radar chart using the HTML5
-   Canvas 2D API to display the player's four
-   soft skill scores.
-========================================================== */
-
-
-/* ==========================================================
-   GET CANVAS
-========================================================== */
 
 const canvas = document.getElementById("radarCanvas");
 
@@ -55,9 +40,8 @@ if (canvas) {
     // Animation variable
     let animationProgress = 0;
 
-    /* ==========================================================
-       DRAW CHART
-    ========================================================== */
+
+    //    DRAW CHART
 
     function drawRadar(progress) {
 
@@ -175,11 +159,9 @@ if (canvas) {
         }
 
     }
-
-    /* ==========================================================
-       ANIMATION LOOP
-    ========================================================== */
-
+    
+    //    ANIMATION LOOP
+   
     function animate() {
 
         animationProgress += 0.02;
