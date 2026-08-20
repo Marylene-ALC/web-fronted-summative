@@ -370,12 +370,6 @@ Canvas is used to generate graphical representations of the player's results.
 
 HTML5 video is used for the interactive final mission.
 
-## Local Storage
-
-Browser `localStorage` is used to preserve application state and player information between pages.
-
----
-
 # Project Structure
 
 ```text
